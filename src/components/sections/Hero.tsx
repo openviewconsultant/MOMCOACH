@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from '../ui/Button';
 import DisintegrateImage from '../ui/DisintegrateImage';
+import { AGE_RANGE } from '@/lib/site';
 import './sections.css';
 
 export default function Hero() {
@@ -9,17 +10,17 @@ export default function Hero() {
       <div className="hero-grid">
         <div className="hero-content animate-fade-in">
           <h1 className="hero-headline">
-            <span className="hero-line-1 font-inter">Te ayudo a</span>
+            <span className="hero-line-1 font-inter">Te ayudo a</span>{' '}
             <span className="hero-line-2-wrap">
               <span className="hero-line-2 font-fraunces">mejorar los</span>
               <svg className="hero-underline-svg" viewBox="0 0 320 16" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
                 <path d="M4 10 C60 4, 160 14, 316 6" stroke="var(--color-turquoise)" strokeWidth="4" strokeLinecap="round"/>
               </svg>
-            </span>
+            </span>{' '}
             <span className="hero-line-3 font-fraunces">hábitos de tu bebé</span>
           </h1>
           <p className="hero-tagline font-inter">
-            Con mis programas te acompañaré a resolver los retos de sueño y alimentación de tus hijos, desde los 0 hasta los 7 años. Te enseñaré a construir hábitos saludables de una manera gentil y respetuosa, sin dejarlo llorar. Juntos trabajaremos para lograr noches más tranquilas, momentos agradables en la mesa y crear las bases sólidas de aquellos hábitos que acompañarán a tus hijos a lo largo de su vida.
+            Con mis programas te acompañaré a resolver los retos de sueño y alimentación de tus hijos, de {AGE_RANGE}. Te enseñaré a construir hábitos saludables de una manera gentil y respetuosa, sin dejarlo llorar. Juntos trabajaremos para lograr noches más tranquilas, momentos agradables en la mesa y crear las bases sólidas de aquellos hábitos que acompañarán a tus hijos a lo largo de su vida.
           </p>
           <div className="hero-buttons">
             <Button variant="primary" size="lg" href="/sueno">Conoce mis programas</Button>

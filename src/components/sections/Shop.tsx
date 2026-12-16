@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Button from '../ui/Button';
 import type { Product as SupabaseProduct } from '@/lib/types';
 import './sections.css';
@@ -61,8 +61,12 @@ export default function Shop({ products: featuredProducts }: ShopProps) {
       }))
     : fallbackProducts;
 
-  // Duplicated once so the auto-scroll can loop seamlessly.
-  const loopProducts = [...products, ...products];
+  // La copia que permite el desplazamiento en bucle se agrega solo en el
+  // navegador y oculta a lectores de pantalla, para que el HTML que indexan los
+  // buscadores tenga cada producto una sola vez.
+  const [looping, setLooping] = useState(false);
+  useEffect(() => setLooping(true), []);
+  const loopProducts = looping ? [...products, ...products] : products;
 
   const trackRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
@@ -123,7 +127,13 @@ export default function Shop({ products: featuredProducts }: ShopProps) {
             onTouchEnd={resume}
           >
             {loopProducts.map((product, idx) => (
-              <a href="/tienda" className="shop-card" key={idx}>
+              <a
+                href="/tienda"
+                className="shop-card"
+                key={idx}
+                aria-hidden={idx >= products.length || undefined}
+                tabIndex={idx >= products.length ? -1 : undefined}
+              >
                 <div className="shop-card-image">
                   {product.img ? (
                     <img src={product.img} alt={product.title} loading="lazy" />

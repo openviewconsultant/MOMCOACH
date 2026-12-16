@@ -2,6 +2,8 @@ import React from 'react';
 import './sections.css';
 
 export default function Stats() {
+  // TODO [PENDIENTE: FUENTE] de "más de 3.000 familias" y del "90%": cómo y
+  // cuándo se midieron. No publicar una fuente que no exista.
   return (
     <section className="section stats-section" style={{ backgroundColor: 'var(--color-blue-gray)', color: 'white', textAlign: 'center' }}>
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>

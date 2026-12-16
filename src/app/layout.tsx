@@ -21,7 +21,7 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-const defaultTitle = "The Mom Coach | Coach de Sueño Infantil y Alimentación Complementaria";
+const defaultTitle = "Coach de Sueño Infantil y Alimentación | The Mom Coach";
 const defaultDescription =
   "Asesorías personalizadas de sueño infantil y alimentación complementaria para bebés y niños. Programas gentiles, sin métodos que impliquen dejar llorar, guiados por Denisse, consultora certificada.";
 
