@@ -193,6 +193,7 @@ export async function saveBlogPostAction(
     read_minutes: Number.isFinite(readMinutes) && readMinutes > 0 ? Math.round(readMinutes) : 5,
     cover_image_url: coverImageUrl,
     is_published: isPublished,
+    updated_at: new Date().toISOString(),
   };
 
   const { error } = id

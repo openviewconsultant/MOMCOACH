@@ -79,6 +79,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${fraunces.variable} ${montserrat.variable}`}>
       <head>
+        <link rel="alternate" type="application/rss+xml" title="Blog de The Mom Coach" href="/blog/rss.xml" />
         <link rel="preconnect" href="https://app.cal.com" />
         <link rel="preconnect" href="https://cal.com" />
         <script
