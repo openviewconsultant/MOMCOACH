@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
-import Button from '../ui/Button';
+import ServiceBookingButton from '../ui/ServiceBookingButton';
 import { useCart } from '@/lib/cart-context';
 import './sections.css';
 
@@ -115,7 +115,11 @@ export default function Navbar() {
             </svg>
             Carrito{totalItems > 0 ? ` (${totalItems})` : ''}
           </button>
-          <Button variant="primary" className="nav-btn-modern nav-btn-full">Llamada de descubrimiento</Button>
+          <ServiceBookingButton
+            title="Llamada de descubrimiento"
+            buttonText="Llamada de descubrimiento"
+            className="btn btn-primary btn-md nav-btn-modern nav-btn-full"
+          />
           <p className="nav-mobile-tagline font-inter">Transformando la maternidad con amor y evidencia</p>
         </div>
       </div>

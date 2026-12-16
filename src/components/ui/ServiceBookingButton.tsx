@@ -33,6 +33,7 @@ export default function ServiceBookingButton({
   const [open, setOpen] = useState(false);
   const isPaid = price > 0 && Boolean(productId);
   const resolvedCalendarId = calendarId || DEFAULT_CALENDAR_ID;
+  const eventName = isPaid ? undefined : 'discovery_call_click';
 
   const handlePrefetch = () => prefetchAvailability(resolvedCalendarId);
   const handleOpen = () => {
@@ -41,13 +42,14 @@ export default function ServiceBookingButton({
   };
 
   const button = className ? (
-    <button type="button" className={className} onClick={handleOpen} onMouseEnter={handlePrefetch}>
+    <button type="button" className={className} data-event={eventName} onClick={handleOpen} onMouseEnter={handlePrefetch}>
       {buttonText}
     </button>
   ) : (
     <Button
       variant={variant || (popular ? 'primary' : 'secondary')}
       style={{ width: '100%' }}
+      data-event={eventName}
       onClick={handleOpen}
       onMouseEnter={handlePrefetch}
     >

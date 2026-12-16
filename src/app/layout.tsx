@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Fraunces, Montserrat } from "next/font/google";
 import SiteChromeServer from "@/components/layout/SiteChromeServer";
 import { CookieBanner } from "@/components/analytics/CookieBanner";
@@ -43,6 +44,9 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [DEFAULT_OG_IMAGE],
   },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
   robots: {
     index: true,
     follow: true,
@@ -71,6 +75,7 @@ export default function RootLayout({
         <AnalyticsTracker />
         <SiteChromeServer>{children}</SiteChromeServer>
         <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

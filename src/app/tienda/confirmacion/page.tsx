@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PurchaseTracker from "@/components/analytics/PurchaseTracker";
 import ClearCartOnSuccess from "./ClearCartOnSuccess";
 import "./confirmacion.css";
 
@@ -74,6 +75,7 @@ export default async function ConfirmacionPage({
 
   return (
     <div className="tienda-main purchase-popup-wrap">
+      {status === "approved" && externalRef && <PurchaseTracker orderId={externalRef} />}
       <ClearCartOnSuccess rejected={copy.variant === "rejected"} />
       <div className={`purchase-popup-card`}>
         <div className={`purchase-popup-icon purchase-popup-icon--${copy.variant}`}>{copy.icon}</div>

@@ -53,7 +53,7 @@ export default function DiscoveryCallPopup({ config }: { config: PopupConfig }) 
   return (
     <div className="discovery-popup-backdrop" onClick={() => setOpen(false)}>
       <div className="discovery-popup-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="discovery-popup-media" onClick={() => setBookingOpen(true)}>
+        <div className="discovery-popup-media" data-event="discovery_call_click" onClick={() => setBookingOpen(true)}>
           <video
             className="discovery-popup-video"
             src="/discovery-popup-bg.mp4"
