@@ -17,6 +17,8 @@ const PHOTOS: Record<string, Photo> = {
   comiendo: { src: `${U}/2024/01/Bebe-comiendo-feliz-2-600x600.jpg`, alt: 'Bebé comiendo feliz en su silla' },
   fruta: { src: `${U}/2024/01/infant-baby-eating-finger-food-2023-11-27-04-54-34-utc-scaled-e1705513415708-600x600.jpg`, alt: 'Bebé comiendo fruta con las manos' },
   sandia: { src: `${U}/2024/01/a-child-eats-watermelon-selective-focus-2023-11-27-05-16-02-utc-1-scaled-e1705609886316-600x600.jpg`, alt: 'Niña comiendo sandía al aire libre' },
+  lactancia: { src: `${U}/2024/01/breast-feeding-baby-2023-11-27-05-28-00-utc-600x600.jpg`, alt: 'Mamá amamantando a su bebé' },
+  gafas: { src: `${U}/2024/01/nathan-dumlao-ns1xhGumyH8-unsplash_edited.webp`, alt: 'Niña con gafas sonriendo' },
   familia: { src: '/hero-secondary.jpg', alt: 'Mamá abrazando a sus dos hijos' },
 };
 
@@ -26,18 +28,24 @@ const BY_CATEGORY: Record<string, string[]> = {
   'Crianza': ['familia', 'sentada', 'toalla'],
 };
 
-const BY_SLUG: Record<string, [string, string]> = {
-  'regresion-de-sueno-4-meses': ['despierta', 'cuna'],
-  'cuantas-horas-debe-dormir-un-bebe': ['sentada', 'toalla'],
+// Artículos ya publicados: cada uno con fotos que no usa ningún otro.
+// [portada, imagen intermedia (opcional)]
+const BY_SLUG: Record<string, [string, string?]> = {
+  'cuantas-horas-debe-dormir-un-bebe': ['sentada', 'lactancia'],
+  'regresion-de-sueno-4-meses': ['despierta'],
+  'importancia-del-sueno-en-bebes': ['cuna'],
+  'dejar-llorar-al-bebe-mitos-entrenamiento-sueno': ['toalla'],
+  'como-sostener-la-calma-en-la-crianza': ['familia', 'gafas'],
+  'mi-hijo-no-quiere-comer-verduras-picky-eaters': ['sandia', 'fruta'],
 };
 
 /** Portada e imagen intermedia del artículo. La portada subida en el panel manda. */
 export function postImages(post: Pick<BlogPost, 'slug' | 'category' | 'cover_image_url' | 'title'>) {
   const pool = BY_CATEGORY[post.category] ?? BY_CATEGORY.Crianza;
   const start = [...post.slug].reduce((sum, c) => sum + c.charCodeAt(0), 0) % pool.length;
-  const [first, second] = BY_SLUG[post.slug] ?? [pool[start], pool[(start + 1) % pool.length]];
+  const [first, second]: [string, string?] = BY_SLUG[post.slug] ?? [pool[start], pool[(start + 1) % pool.length]];
   const cover = post.cover_image_url
     ? { src: post.cover_image_url, alt: `Portada del artículo: ${post.title}` }
     : PHOTOS[first];
-  return { cover, inline: PHOTOS[second] };
+  return { cover, inline: second ? PHOTOS[second] : undefined };
 }
