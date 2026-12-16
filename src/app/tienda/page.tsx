@@ -1,6 +1,7 @@
 import TiendaClient from "./TiendaClient";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
+import { JsonLd, productJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -17,5 +18,17 @@ export default async function TiendaPage() {
     .eq('is_published', true)
     .order('created_at', { ascending: false });
 
-  return <TiendaClient products={(products ?? []) as Product[]} />;
+  const list = (products ?? []) as Product[];
+
+  return (
+    <>
+      {list.filter((p) => p.product_type !== 'gift_card').map((p) => (
+        <JsonLd
+          key={p.id}
+          data={productJsonLd({ name: p.title, price: p.price, description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })}
+        />
+      ))}
+      <TiendaClient products={list} />
+    </>
+  );
 }

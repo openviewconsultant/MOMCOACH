@@ -55,22 +55,6 @@ export const viewport: Viewport = {
   themeColor: "#71b0b4",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: DEFAULT_OG_IMAGE,
-  image: DEFAULT_OG_IMAGE,
-  description: defaultDescription,
-  founder: {
-    "@type": "Person",
-    name: "Denisse",
-  },
-  areaServed: "Worldwide",
-  serviceType: ["Consultoría de sueño infantil", "Coaching de alimentación complementaria"],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -82,10 +66,6 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="Blog de The Mom Coach" href="/blog/rss.xml" />
         <link rel="preconnect" href="https://app.cal.com" />
         <link rel="preconnect" href="https://cal.com" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
       </head>
       <body>
         <AnalyticsTracker />

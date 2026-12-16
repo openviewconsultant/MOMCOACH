@@ -1,3 +1,4 @@
+import { JsonLd, productJsonLd } from '@/lib/jsonld';
 import { buildMetadata } from '@/lib/seo';
 import React from 'react';
 import { notFound } from 'next/navigation';
@@ -55,6 +56,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="producto-main">
+      {p.product_type !== 'gift_card' && (
+        <JsonLd data={productJsonLd({ name: p.title, price: p.price, description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })} />
+      )}
       <div className="producto-topbar">
         <div className="producto-topbar-inner">
           <BackLink fallbackHref="/tienda" className="producto-back font-inter">

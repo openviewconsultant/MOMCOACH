@@ -6,6 +6,7 @@ import type { Product } from '@/lib/types';
 import ServiceBookingButton from '@/components/ui/ServiceBookingButton';
 import Reveal from '@/components/ui/Reveal';
 import CategoryDigitalShop from '@/components/tienda/CategoryDigitalShop';
+import { JsonLd, productJsonLd } from '@/lib/jsonld';
 import { buildMetadata } from '@/lib/seo';
 import '@/app/tienda/tienda.css';
 import './alimentacion.css';
@@ -132,6 +133,18 @@ export default async function AlimentacionPage() {
 
   return (
     <div style={{ paddingTop: '120px', paddingBottom: '80px', backgroundColor: 'transparent', minHeight: '100vh' }}>
+      {foodServices.map((s) => (
+        <JsonLd
+          key={s.id}
+          data={productJsonLd({
+            name: s.title,
+            price: s.priceNumber,
+            description: s.desc,
+            image: s.image,
+            path: s.id.startsWith('f-') ? '/alimentacion' : `/tienda/${s.id}`,
+          })}
+        />
+      ))}
       <div style={{ padding: '0 5%' }}>
 
         <Link href="/" className="font-inter" style={{ color: 'var(--color-blue-gray)', fontSize: '0.9rem', display: 'inline-block', marginBottom: '24px' }}>

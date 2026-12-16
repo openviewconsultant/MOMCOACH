@@ -7,6 +7,7 @@ import Stats from "@/components/sections/Stats";
 import Testimonials from "@/components/sections/Testimonials";
 import Shop from "@/components/sections/Shop";
 import { createClient } from "@/lib/supabase/server";
+import { JsonLd, organization, person } from "@/lib/jsonld";
 import type { Product } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [organization, person] }} />
       <Hero />
       <Stats />
       <About />
