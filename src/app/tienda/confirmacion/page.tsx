@@ -5,6 +5,7 @@ import "./confirmacion.css";
 
 export const metadata: Metadata = {
   title: "Confirmación de compra | The Mom Coach",
+  robots: { index: false, follow: false },
 };
 
 const STATUS_COPY: Record<
