@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import type { BlogPost } from '@/lib/types';
+import ShareButtons from '@/components/blog/ShareButtons';
 import LeadForm from '@/components/ui/LeadForm';
 import ServiceBookingButton from '@/components/ui/ServiceBookingButton';
 import PostContent, { inlineLinks } from '@/components/blog/PostContent';
@@ -157,6 +158,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </>
             )}
           </div>
+
+          <ShareButtons url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
 
           <aside className="blog-cta font-inter">
             <p>{category.cta.text}</p>
