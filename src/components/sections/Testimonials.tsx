@@ -92,24 +92,26 @@ export default function Testimonials() {
           — {current.author}
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '28px' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '2px', flexWrap: 'wrap', marginTop: '20px' }}>
           {testimonials.map((t, idx) => (
             <button
               key={t.author + idx}
               type="button"
               aria-label={`Ver testimonio ${idx + 1}`}
               onClick={() => setActive(idx)}
-              style={{
-                width: idx === active ? '22px' : '8px',
-                height: '8px',
-                borderRadius: '4px',
-                border: 'none',
-                padding: 0,
-                cursor: 'pointer',
-                backgroundColor: idx === active ? 'var(--color-turquoise)' : 'rgba(0,0,0,0.15)',
-                transition: 'width 0.25s ease, background-color 0.25s ease',
-              }}
-            />
+              aria-current={idx === active || undefined}
+              style={{ minWidth: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', background: 'none', padding: 0, cursor: 'pointer' }}
+            >
+              <span
+                style={{
+                  width: idx === active ? '22px' : '8px',
+                  height: '8px',
+                  borderRadius: '4px',
+                  backgroundColor: idx === active ? 'var(--color-turquoise-strong)' : 'rgba(0,0,0,0.3)',
+                  transition: 'width 0.25s ease, background-color 0.25s ease',
+                }}
+              />
+            </button>
           ))}
         </div>
       </div>

@@ -33,10 +33,10 @@ export default function Hero() {
 
         <div className="hero-images">
           <div className="hero-img-main" style={{ background: 'var(--color-turquoise)' }}>
-            <DisintegrateImage src="/hero-main.jpg" alt="Madre e hijo" radius={20} />
+            <DisintegrateImage src="/hero-main.webp" alt="Madre e hijo" radius={20} />
           </div>
           <div className="hero-img-secondary" style={{ background: 'var(--color-peach)' }}>
-            <DisintegrateImage src="/hero-secondary.jpg" alt="Mamá con sus dos hijos" radius={20} />
+            <DisintegrateImage src="/hero-secondary.webp" alt="Mamá con sus dos hijos" radius={20} />
           </div>
         </div>
       </div>

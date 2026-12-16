@@ -201,7 +201,7 @@
 .cart-drawer-item-info span {
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   white-space: nowrap;
 }
 
@@ -386,7 +386,7 @@
   border: 1px dashed rgba(113, 176, 180, 0.6);
   border-radius: 12px;
   background: rgba(113, 176, 180, 0.08);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -461,7 +461,7 @@
 .cart-gift-applied button {
   background: none;
   border: none;
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -481,7 +481,7 @@
 
 .cart-gift-discount-line {
   font-size: 0.8rem;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   margin: -6px 0 10px;
   text-align: right;
 }
@@ -489,7 +489,7 @@
 .cart-drawer-item-booking {
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   margin: 6px 0 0;
   line-height: 1.35;
 }

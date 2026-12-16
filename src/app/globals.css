@@ -12,6 +12,10 @@
   --color-terracotta: #BF604B;
   --color-mustard: #C8890E;
 
+  /* Variantes con contraste AA para texto y para fondos con texto blanco */
+  --color-turquoise-strong: #2F6F73;
+  --color-coral-strong: #A9544F;
+
   /* Text & Background */
   --background: var(--color-cream);
   --foreground: #2d2a26;
@@ -243,7 +247,7 @@ a:hover {
 .cookie-btn-primary {
   padding: 8px 16px;
   border-radius: var(--radius-full);
-  background: var(--color-turquoise);
+  background: var(--color-turquoise-strong);
   border: none;
   font-size: 0.85rem;
   color: white;
@@ -263,7 +267,7 @@ a:hover {
 
 .cookie-banner-thanks h3 {
   font-size: 1.3rem;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   margin-bottom: 6px;
 }
 

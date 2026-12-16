@@ -57,7 +57,7 @@ export default function ContactoPage() {
 
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 64px' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise)' }} className="font-inter">
+          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise-strong)' }} className="font-inter">
             Estamos para ayudarte
           </span>
           <h1 className="font-fraunces" style={{ fontSize: 'clamp(1.9rem, 7vw, 3rem)', color: 'var(--color-blue-gray)', marginTop: '8px', marginBottom: '16px' }}>
@@ -81,7 +81,7 @@ export default function ContactoPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                 <span style={{ fontSize: '1.5rem' }}>💬</span>
                 <div>
-                  <h4 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)' }}>WhatsApp</h4>
+                  <h3 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)' }}>WhatsApp</h3>
                   <p className="font-inter" style={{ fontSize: '0.85rem', opacity: 0.7 }}>Respuesta prioritaria en horario de atención</p>
                 </div>
               </div>
@@ -96,8 +96,8 @@ export default function ContactoPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span style={{ fontSize: '1.5rem' }}>📧</span>
                 <div>
-                  <h4 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)' }}>Correo electrónico</h4>
-                  <a href="mailto:denisselafaurie00@gmail.com" className="font-inter" style={{ fontSize: '0.9rem', color: 'var(--color-turquoise)', fontWeight: 600 }}>denisselafaurie00@gmail.com</a>
+                  <h3 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)' }}>Correo electrónico</h3>
+                  <a href="mailto:denisselafaurie00@gmail.com" className="font-inter" style={{ fontSize: '0.9rem', color: 'var(--color-turquoise-strong)', fontWeight: 600 }}>denisselafaurie00@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -106,8 +106,8 @@ export default function ContactoPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span style={{ fontSize: '1.5rem' }}>📱</span>
                 <div>
-                  <h4 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)' }}>Teléfono</h4>
-                  <p className="font-inter" style={{ fontSize: '0.9rem', color: 'var(--color-turquoise)', fontWeight: 600 }}>+57 310 215 8656</p>
+                  <h3 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)' }}>Teléfono</h3>
+                  <p className="font-inter" style={{ fontSize: '0.9rem', color: 'var(--color-turquoise-strong)', fontWeight: 600 }}>+57 310 215 8656</p>
                 </div>
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function ContactoPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
             {faqs.map((item, idx) => (
               <div key={idx}>
-                <h3 className="font-fraunces" style={{ fontSize: '1.25rem', color: 'var(--color-turquoise)', marginBottom: '8px' }}>
+                <h3 className="font-fraunces" style={{ fontSize: '1.25rem', color: 'var(--color-turquoise-strong)', marginBottom: '8px' }}>
                   {item.q}
                 </h3>
                 <p className="font-inter" style={{ fontSize: '0.92rem', color: 'var(--foreground)', opacity: 0.85, lineHeight: 1.6 }}>

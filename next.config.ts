@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // El CSS va dentro del HTML para que no bloquee el primer pintado en móvil.
+  experimental: { inlineCss: true },
+  images: {
+    // Portadas del blog subidas al Storage público de Supabase.
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
   async redirects() {
     // Respaldo del redirect www -> sin www. Está apagado por defecto a
     // propósito: mientras Vercel (Settings → Domains) redirija el dominio sin

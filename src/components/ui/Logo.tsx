@@ -10,8 +10,11 @@ export default function Logo({ className = '', variant = 'primary' }: LogoProps)
   return (
     <Link href="/" className={`logo-container ${className}`} aria-label="The Mom Coach Home" style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
       <img 
-        src="/PHOTO-2026-07-14-08-47-02.jpg" 
+        src="/PHOTO-2026-07-14-08-47-02.webp" 
         alt="The Mom Coach Logo" 
+        fetchPriority="high"
+        width={69}
+        height={60}
         style={{ height: '60px', width: 'auto', objectFit: 'contain' }} 
       />
     </Link>

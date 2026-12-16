@@ -102,7 +102,7 @@
   border-radius: var(--radius-full);
   border: 1px solid rgba(113, 176, 180, 0.4);
   background: rgba(113, 176, 180, 0.1);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;

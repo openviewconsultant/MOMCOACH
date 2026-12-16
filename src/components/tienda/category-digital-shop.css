@@ -94,7 +94,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(205, 128, 123, 0.12);
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
   flex-shrink: 0;
   transition: transform 0.25s ease;
 }
@@ -106,7 +106,7 @@
 
 .shop-mini-card.free .shop-mini-icon {
   background: rgba(113, 176, 180, 0.14);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 .shop-mini-card:hover .shop-mini-icon {
@@ -135,7 +135,7 @@
   transform: scale(1.05);
 }
 
-.shop-mini-card h4 {
+.shop-mini-card h3 {
   font-size: 1.05rem;
   color: var(--color-blue-gray);
   line-height: 1.35;
@@ -156,7 +156,7 @@
 
 .shop-mini-price {
   font-weight: 700;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   font-size: 1.05rem;
 }
 
@@ -322,7 +322,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.75);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   position: relative;
   z-index: 1;
 }
@@ -341,7 +341,7 @@
   padding: 18px 20px 22px;
 }
 
-.freebies-card h4 {
+.freebies-card h3 {
   font-size: 1.02rem;
   color: var(--color-blue-gray);
   line-height: 1.3;

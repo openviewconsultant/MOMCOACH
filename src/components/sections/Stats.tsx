@@ -15,7 +15,7 @@ export default function Stats() {
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '40px' }}>
           <div>
-            <h3 className="font-fraunces" style={{ fontSize: '4rem', color: 'var(--color-coral)' }}>90%</h3>
+            <h3 className="font-fraunces" style={{ fontSize: '4rem', color: 'var(--color-peach)' }}>90%</h3>
             <p className="font-inter" style={{ fontSize: '1.1rem' }}>
               De las familias notaron mejoras en los patrones de sueño de sus bebés y lograron tramos de sueño más largos en la noche.
             </p>

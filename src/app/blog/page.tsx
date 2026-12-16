@@ -36,7 +36,7 @@ export default async function BlogPage() {
 
         {/* Header */}
         <Reveal as="div" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 64px' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise)' }} className="font-inter">
+          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise-strong)' }} className="font-inter">
             Blog & Noticias
           </span>
           <h1 className="font-fraunces" style={{ fontSize: 'clamp(1.9rem, 7vw, 3rem)', color: 'var(--color-blue-gray)', marginTop: '8px', marginBottom: '16px' }}>

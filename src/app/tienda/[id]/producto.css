@@ -37,7 +37,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   background: rgba(113, 176, 180, 0.14);
   padding: 5px 14px;
   border-radius: 999px;
@@ -136,7 +136,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
 }
 
 .producto-title {
@@ -148,12 +148,12 @@
 
 .producto-price {
   font-size: 1.9rem;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   margin: 0;
 }
 
 .producto-price.is-free {
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
 }
 
 .producto-cta {
@@ -229,7 +229,7 @@
   height: 20px;
   border-radius: 50%;
   background: rgba(113, 176, 180, 0.16);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   font-weight: bold;
   font-size: 0.75rem;
   display: flex;
@@ -252,7 +252,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   background: rgba(113, 176, 180, 0.14);
   padding: 5px 14px;
   border-radius: 999px;

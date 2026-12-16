@@ -112,7 +112,7 @@
 
 .tienda-category-btn:hover {
   border-color: var(--color-turquoise);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 .tienda-category-btn.active {
@@ -161,7 +161,7 @@
   border: 1px solid var(--color-turquoise);
   border-radius: var(--radius-full);
   background: rgba(113, 176, 180, 0.12);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -208,7 +208,7 @@
   padding: 10px 16px;
   text-align: center;
   border-radius: var(--radius-full);
-  background-color: var(--color-coral);
+  background-color: var(--color-coral-strong);
   color: white;
   font-size: 0.85rem;
   font-weight: 500;

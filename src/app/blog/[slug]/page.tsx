@@ -1,10 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import type { BlogPost } from '@/lib/types';
 import LeadForm from '@/components/ui/LeadForm';
-import Reveal from '@/components/ui/Reveal';
 import ServiceBookingButton from '@/components/ui/ServiceBookingButton';
 import PostContent, { inlineLinks } from '@/components/blog/PostContent';
 import { PostGrid } from '@/components/blog/BlogList';
@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           ← Volver al blog
         </Link>
 
-        <Reveal as="article" className="blog-post-article">
+        <article className="blog-post-article">
           <div className="blog-card-top" style={{ marginBottom: '20px' }}>
             <Link href={`/blog/categoria/${category.slug}`} className="blog-card-category font-inter">{post.category}</Link>
             <span className="blog-card-readtime font-inter">⏱️ {post.read_minutes} min de lectura</span>
@@ -109,7 +109,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </h1>
 
           <div className="blog-byline font-inter">
-            <img src="/sobre-mi-foto.jpg" alt="Denisse, autora del artículo" width={56} height={56} />
+            <img src="/sobre-mi-foto.webp" alt="Denisse, autora del artículo" width={56} height={56} />
             <div>
               <p>Por <Link href="/sobre-mi">Denisse</Link></p>
               <p className="blog-byline-meta">{CERTIFICATIONS.map((c) => c.title).join(' · ')}</p>
@@ -121,11 +121,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           {post.cover_image_url && (
-            <img
+            <Image
               src={post.cover_image_url}
               alt={`Portada del artículo: ${post.title}`}
-              fetchPriority="high"
-              style={{ width: '100%', borderRadius: '20px', marginBottom: '36px', display: 'block' }}
+              width={1440}
+              height={960}
+              sizes="(max-width: 800px) 90vw, 720px"
+              priority
+              style={{ width: '100%', height: 'auto', borderRadius: '20px', marginBottom: '36px', display: 'block' }}
             />
           )}
 
@@ -163,7 +166,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <ServiceBookingButton title="Llamada de descubrimiento" buttonText={category.cta.label} variant="primary" />
             )}
           </aside>
-        </Reveal>
+        </article>
 
         <LeadForm />
 

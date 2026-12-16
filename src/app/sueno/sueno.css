@@ -106,12 +106,12 @@
 
 .sueno-benefit-card.child .sueno-benefit-icon {
   background: rgba(113, 176, 180, 0.16);
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 .sueno-benefit-card.parent .sueno-benefit-icon {
   background: rgba(205, 128, 123, 0.16);
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
 }
 
 .sueno-benefit-card h3 {

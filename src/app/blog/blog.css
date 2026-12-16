@@ -19,7 +19,7 @@
 .blog-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--color-turquoise);
+  border-color: var(--color-turquoise-strong);
 }
 
 .blog-card-top {
@@ -33,7 +33,7 @@
 .blog-card-category {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
   background: rgba(113, 176, 180, 0.12);
   padding: 4px 10px;
   border-radius: 12px;
@@ -43,7 +43,7 @@
 .blog-card-date {
   font-size: 0.8rem;
   color: var(--foreground);
-  opacity: 0.5;
+  opacity: 0.75;
   white-space: nowrap;
 }
 
@@ -73,13 +73,13 @@
 .blog-card-readtime {
   font-size: 0.8rem;
   color: var(--foreground);
-  opacity: 0.5;
+  opacity: 0.75;
 }
 
 .blog-card-cta {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 /* Detail page */

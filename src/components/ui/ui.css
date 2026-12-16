@@ -75,7 +75,7 @@
 }
 
 .btn-primary {
-  background-color: var(--color-coral);
+  background-color: var(--color-coral-strong);
   color: white;
 }
 
@@ -85,12 +85,12 @@
 
 .btn-secondary {
   background-color: transparent;
-  border: 2px solid var(--color-turquoise);
-  color: var(--color-turquoise);
+  border: 2px solid var(--color-turquoise-strong);
+  color: var(--color-turquoise-strong);
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-turquoise);
+  background-color: var(--color-turquoise-strong);
   color: white;
 }
 
@@ -102,7 +102,7 @@
 
 .btn-ghost:hover {
   background-color: var(--color-cream);
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
   box-shadow: none;
   transform: none;
 }

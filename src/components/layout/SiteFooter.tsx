@@ -18,9 +18,9 @@ export default function SiteFooter() {
 
         {/* Col 1 — Brand */}
         <div>
-          <h3 className="font-fraunces" style={{ fontSize: '1.6rem', color: '#E8DDD5', marginBottom: '20px' }}>
+          <h2 className="font-fraunces" style={{ fontSize: '1.6rem', color: '#E8DDD5', marginBottom: '20px' }}>
             The Mom Coach
-          </h3>
+          </h2>
           <p className="font-inter" style={{ fontSize: '0.9rem', lineHeight: '1.8', color: '#B8A99E', marginBottom: '6px' }}>
             +57 3102158656
           </p>
@@ -34,9 +34,9 @@ export default function SiteFooter() {
 
         {/* Col 2 — Contact */}
         <div>
-          <h4 className="font-inter" style={{ fontSize: '1rem', fontWeight: '600', color: '#E8DDD5', marginBottom: '20px', letterSpacing: '0.05em' }}>
+          <h3 className="font-inter" style={{ fontSize: '1rem', fontWeight: '600', color: '#E8DDD5', marginBottom: '20px', letterSpacing: '0.05em' }}>
             Contacto
-          </h4>
+          </h3>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {[
               { label: 'Inicio', href: '/' },
@@ -54,9 +54,9 @@ export default function SiteFooter() {
 
         {/* Col 3 — Links */}
         <div>
-          <h4 className="font-inter" style={{ fontSize: '1rem', fontWeight: '600', color: '#E8DDD5', marginBottom: '20px', letterSpacing: '0.05em' }}>
+          <h3 className="font-inter" style={{ fontSize: '1rem', fontWeight: '600', color: '#E8DDD5', marginBottom: '20px', letterSpacing: '0.05em' }}>
             Links
-          </h4>
+          </h3>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {[
               { label: 'Sobre mí', href: '/sobre-mi' },
@@ -73,9 +73,9 @@ export default function SiteFooter() {
 
         {/* Col 4 — Social */}
         <div>
-          <h4 className="font-inter" style={{ fontSize: '1rem', fontWeight: '600', color: '#E8DDD5', marginBottom: '20px', letterSpacing: '0.05em' }}>
+          <h3 className="font-inter" style={{ fontSize: '1rem', fontWeight: '600', color: '#E8DDD5', marginBottom: '20px', letterSpacing: '0.05em' }}>
             Síguenos
-          </h4>
+          </h3>
           <div style={{ display: 'flex', gap: '16px' }}>
             {/* Instagram */}
             <a href="https://instagram.com/themom.coach" target="_blank" rel="noopener noreferrer" className="social-icon-btn" aria-label="Instagram">
@@ -98,7 +98,7 @@ export default function SiteFooter() {
 
       {/* Divider */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '24px', textAlign: 'center' }}>
-        <p className="font-inter" style={{ fontSize: '0.8rem', color: '#7A6A62' }}>
+        <p className="font-inter" style={{ fontSize: '0.8rem', color: '#A8978C' }}>
           © 2026 The Mom Coach · Todos los derechos reservados · Diseñado por OPEN VIEW CONSULTING
         </p>
       </div>

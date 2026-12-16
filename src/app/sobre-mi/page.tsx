@@ -24,7 +24,7 @@ export default function SobreMiPage() {
         {/* Hero Section */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '48px', alignItems: 'center', marginBottom: '80px' }}>
           <div>
-            <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise)' }} className="font-inter">
+            <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise-strong)' }} className="font-inter">
               Conoce a tu coach de confianza
             </span>
             <h1 className="font-fraunces" style={{ fontSize: 'clamp(1.9rem, 7vw, 3rem)', color: 'var(--color-blue-gray)', marginTop: '8px', marginBottom: '24px', lineHeight: 1.15 }}>
@@ -47,7 +47,7 @@ export default function SobreMiPage() {
           </div>
           <div style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', boxShadow: 'var(--shadow-lg)' }}>
             <img
-              src="/sobre-mi-foto.jpg"
+              src="/sobre-mi-foto.webp"
               alt="Denisse, fundadora de The Mom Coach"
               style={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', display: 'block' }}
             />
@@ -80,7 +80,7 @@ export default function SobreMiPage() {
 
         {/* Certifications Grid */}
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise)' }} className="font-inter">
+          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise-strong)' }} className="font-inter">
             Acreditaciones
           </span>
           <h2 className="font-fraunces" style={{ fontSize: 'clamp(1.7rem, 5.5vw, 2.4rem)', color: 'var(--color-blue-gray)', marginTop: '8px', marginBottom: '32px' }}>
@@ -88,15 +88,15 @@ export default function SobreMiPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px', maxWidth: '920px', margin: '0 auto' }}>
             {[
-              { title: 'Consultora de Sueño Infantil Certificada', org: 'Academia Consultoría de Sueño (ACS)', badge: '/badge-acs.png' },
-              { title: 'Coach en Hábitos de Alimentación', org: 'Institute for Integrative Nutrition (IIN)', badge: '/badge-iin.png' },
-              { title: 'Educadora de Padres en Disciplina Positiva', org: 'Positive Discipline Association (PDA)', badge: '/badge-pda.png' },
+              { title: 'Consultora de Sueño Infantil Certificada', org: 'Academia Consultoría de Sueño (ACS)', badge: '/badge-acs.webp' },
+              { title: 'Coach en Hábitos de Alimentación', org: 'Institute for Integrative Nutrition (IIN)', badge: '/badge-iin.webp' },
+              { title: 'Educadora de Padres en Disciplina Positiva', org: 'Positive Discipline Association (PDA)', badge: '/badge-pda.webp' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'rgba(255,255,255,0.7)', backdropFilter: 'blur(8px)', border: '1px solid rgba(113, 176, 180, 0.3)', borderRadius: '16px', padding: '24px' }}>
                 <div style={{ position: 'relative', width: '64px', height: '64px', margin: '0 auto 12px' }}>
                   <Image src={c.badge} alt={c.org} fill style={{ objectFit: 'contain' }} />
                 </div>
-                <h4 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)', marginBottom: '8px' }}>{c.title}</h4>
+                <h3 className="font-fraunces" style={{ fontSize: '1.2rem', color: 'var(--color-blue-gray)', marginBottom: '8px' }}>{c.title}</h3>
                 <p className="font-inter" style={{ fontSize: '0.85rem', color: 'var(--foreground)', opacity: 0.7 }}>{c.org}</p>
               </div>
             ))}
