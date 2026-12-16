@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { optimizedSrc, optimizedSrcSet } from '@/lib/image-opt';
 
 interface DisintegrateImageProps {
   src: string;
@@ -10,6 +11,10 @@ interface DisintegrateImageProps {
   radius?: number;
   /** How many pixels of scroll it takes to fully disintegrate, starting immediately at scrollY 0. */
   scrollDistance?: number;
+  /** Ancho aproximado (CSS) en el que se muestra la imagen; se usa para elegir el tamaño a descargar. */
+  sizes?: string;
+  /** Imagen principal de la página (LCP): se descarga con prioridad alta. */
+  priority?: boolean;
 }
 
 function seededRandom(seed: number) {
@@ -24,11 +29,29 @@ export default function DisintegrateImage({
   rows = 8,
   radius = 20,
   scrollDistance = 500,
+  sizes = '(max-width: 768px) 90vw, 560px',
+  priority = false,
 }: DisintegrateImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // En reposo se muestra UNA sola imagen (rápido para el LCP y con poco DOM).
+  // Las 64 piezas del efecto solo se montan cuando la persona empieza a hacer scroll.
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
+    if (active) return;
+    if (window.scrollY > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActive(true);
+      return;
+    }
+    const onFirstScroll = () => setActive(true);
+    window.addEventListener('scroll', onFirstScroll, { passive: true, once: true });
+    return () => window.removeEventListener('scroll', onFirstScroll);
+  }, [active]);
+
+  useEffect(() => {
+    if (!active) return;
     let scheduled = false;
 
     const update = () => {
@@ -83,9 +106,35 @@ export default function DisintegrateImage({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [cols, rows, scrollDistance]);
+  }, [active, cols, rows, scrollDistance]);
 
   const tiles = Array.from({ length: cols * rows });
+  const imgProps = {
+    src: optimizedSrc(src, 828),
+    srcSet: optimizedSrcSet(src),
+    sizes,
+    fetchPriority: priority ? ('high' as const) : ('auto' as const),
+    decoding: 'async' as const,
+  };
+
+  if (!active) {
+    return (
+      <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'visible' }}>
+        <img
+          {...imgProps}
+          alt={alt}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            borderRadius: radius,
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'visible' }}>
@@ -117,7 +166,7 @@ export default function DisintegrateImage({
           >
             {/* Full-size cover-fitted image, shifted so only this tile's slice shows */}
             <img
-              src={src}
+              {...imgProps}
               alt=""
               aria-hidden="true"
               style={{

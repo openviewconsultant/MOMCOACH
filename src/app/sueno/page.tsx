@@ -10,6 +10,11 @@ import { JsonLd, productJsonLd } from '@/lib/jsonld';
 import { buildMetadata } from '@/lib/seo';
 import '@/app/tienda/tienda.css';
 import './sueno.css';
+import DiscountBadge from '@/components/ui/DiscountBadge';
+import { finalPrice, hasDiscount } from '@/lib/pricing';
+
+// Los servicios fijos de respaldo no traen descuento; los de la base de datos sí.
+const promoOf = (service: object) => service as { oldPrice?: string | null; discount?: Product | null };
 
 export const metadata = buildMetadata({
   title: 'Programas de Sueño Infantil | The Mom Coach',
@@ -118,8 +123,10 @@ export default async function SuenoPage() {
   const sleepServices = dbServices.length > 0 ? dbServices.map((p) => ({
     id: p.id,
     title: p.title,
-    price: p.price === 0 ? 'Gratis' : `USD $${p.price}`,
-    priceNumber: p.price,
+    price: p.price === 0 ? 'Gratis' : `USD $${finalPrice(p)}`,
+    priceNumber: finalPrice(p),
+    oldPrice: hasDiscount(p) ? `USD $${p.price}` : null,
+    discount: p,
     calendarId: p.booking_calendar_id,
     tag: p.subtitle || 'Sueño Infantil',
     desc: p.description,
@@ -206,7 +213,7 @@ export default async function SuenoPage() {
                 </span>
               )}
               {service.image && (
-                <div style={{ width: '100%', aspectRatio: '16 / 10', borderRadius: '24px 24px 0 0', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', borderRadius: '24px 24px 0 0', overflow: 'hidden' }}>
                   {service.id.startsWith('fs-') ? (
                     <img
                       src={service.image}
@@ -224,6 +231,7 @@ export default async function SuenoPage() {
                       />
                     </Link>
                   )}
+                  {promoOf(service).discount && <DiscountBadge product={promoOf(service).discount!} />}
                 </div>
               )}
               <div style={{ padding: '32px 32px 36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flexGrow: 1 }}>
@@ -238,6 +246,7 @@ export default async function SuenoPage() {
                     )}
                   </h3>
                   <p className="font-fraunces" style={{ fontSize: 'clamp(1.55rem, 5vw, 2.2rem)', color: 'var(--color-turquoise-strong)', marginBottom: '16px' }}>
+                    {promoOf(service).oldPrice && <span className="dc-old-price" style={{ fontSize: '0.6em' }}>{promoOf(service).oldPrice}</span>}
                     {service.price}
                   </p>
                   {service.id.startsWith('fs-') ? (

@@ -1,3 +1,4 @@
+import { finalPrice } from '@/lib/pricing';
 import TiendaClient from "./TiendaClient";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
@@ -25,7 +26,7 @@ export default async function TiendaPage() {
       {list.filter((p) => p.product_type !== 'gift_card').map((p) => (
         <JsonLd
           key={p.id}
-          data={productJsonLd({ name: p.title, price: p.price, description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })}
+          data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })}
         />
       ))}
       <TiendaClient products={list} />

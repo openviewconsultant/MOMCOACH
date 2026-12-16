@@ -1,3 +1,4 @@
+import { finalPrice } from '@/lib/pricing';
 import { JsonLd, productJsonLd } from '@/lib/jsonld';
 import { buildMetadata } from '@/lib/seo';
 import React from 'react';
@@ -10,6 +11,7 @@ import VideoPlayer from '@/components/tienda/VideoPlayer';
 import type { Product } from '@/lib/types';
 import '../tienda.css';
 import './producto.css';
+import DiscountBadge, { PriceLabel } from '@/components/ui/DiscountBadge';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -57,7 +59,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="producto-main">
       {p.product_type !== 'gift_card' && (
-        <JsonLd data={productJsonLd({ name: p.title, price: p.price, description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })} />
+        <JsonLd data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })} />
       )}
       <div className="producto-topbar">
         <div className="producto-topbar-inner">
@@ -78,11 +80,31 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           ) : p.cover_image_url ? (
             <div className="producto-cover-wrap">
               <img src={p.cover_image_url} alt={p.title} className="producto-cover" />
+              <DiscountBadge product={p} />
             </div>
           ) : (
             <div className="libro-cover-placeholder producto-cover-placeholder">
               <span>{p.title}</span>
             </div>
+          )}
+
+          {hasProceso && (
+            <section className="producto-proceso">
+              <span className="producto-proceso-eyebrow font-inter">Proceso</span>
+              <h2 className="producto-proceso-title font-fraunces">Cómo funciona {p.title}</h2>
+              {processImageUrl ? (
+                <img src={processImageUrl} alt={`Proceso de ${p.title}`} className="producto-proceso-img" />
+              ) : (
+                <ol className="producto-proceso-steps">
+                  {processSteps.map((step, idx) => (
+                    <li key={idx} className="producto-proceso-step">
+                      <span className="producto-proceso-num font-fraunces" aria-hidden="true">{idx + 1}</span>
+                      <p className="font-inter">{step}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
           )}
         </div>
 
@@ -90,7 +112,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           {p.subtitle && <span className="producto-subtitle font-inter">{p.subtitle}</span>}
           <h1 className="producto-title font-fraunces">{p.title}</h1>
           <p className={`producto-price font-fraunces ${isFree ? 'is-free' : ''}`}>
-            {isFree ? 'Gratis' : formatUSD(p.price)}
+            {isFree ? 'Gratis' : <PriceLabel product={p} />}
           </p>
           {p.price_note && <p className="producto-price-note font-inter">{p.price_note}</p>}
 
@@ -131,25 +153,6 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           )}
         </div>
       </div>
-
-      {hasProceso && (
-        <section className="producto-proceso">
-          <span className="producto-proceso-eyebrow font-inter">Proceso</span>
-          <h2 className="producto-proceso-title font-fraunces">Cómo funciona {p.title}</h2>
-          {processImageUrl ? (
-            <img src={processImageUrl} alt={`Proceso de ${p.title}`} className="producto-proceso-img" />
-          ) : (
-            <ol className="producto-proceso-steps">
-              {processSteps.map((step, idx) => (
-                <li key={idx} className="producto-proceso-step">
-                  <span className="producto-proceso-num font-fraunces" aria-hidden="true">{idx + 1}</span>
-                  <p className="font-inter">{step}</p>
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
-      )}
     </div>
   );
 }
