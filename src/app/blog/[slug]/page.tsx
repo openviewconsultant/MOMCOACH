@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import type { BlogPost } from '@/lib/types';
+import LeadForm from '@/components/ui/LeadForm';
 import Reveal from '@/components/ui/Reveal';
 import ServiceBookingButton from '@/components/ui/ServiceBookingButton';
 import PostContent, { inlineLinks } from '@/components/blog/PostContent';
@@ -163,6 +164,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             )}
           </aside>
         </Reveal>
+
+        <LeadForm />
 
         {related && related.length > 0 && (
           <section className="blog-related">

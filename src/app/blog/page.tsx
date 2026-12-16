@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import type { BlogPost } from '@/lib/types';
+import LeadForm from '@/components/ui/LeadForm';
 import Reveal from '@/components/ui/Reveal';
 import { CategoryNav, PostGrid } from '@/components/blog/BlogList';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
@@ -45,6 +46,7 @@ export default async function BlogPage() {
 
         <CategoryNav />
         <PostGrid posts={posts} />
+        <LeadForm />
 
       </div>
     </div>

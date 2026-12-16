@@ -5,6 +5,7 @@ import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Stats from "@/components/sections/Stats";
 import Testimonials from "@/components/sections/Testimonials";
+import LeadForm from "@/components/ui/LeadForm";
 import Shop from "@/components/sections/Shop";
 import { createClient } from "@/lib/supabase/server";
 import { JsonLd, organization, person } from "@/lib/jsonld";
@@ -35,6 +36,7 @@ export default async function Home() {
       <About />
       <Services />
       <Testimonials />
+      <LeadForm />
       <Shop products={(featuredProducts ?? []) as Product[]} />
     </>
   );
