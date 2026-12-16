@@ -72,7 +72,7 @@ export function parseContent(content: string) {
     const line = raw.trim();
     const heading = line.match(/^(#{2,3})\s+(.+)$/);
     const image = line.match(/^!\[([^\]]*)\]\((\S+)\)$/);
-    const item = line.match(/^[-*]\s+(.+)$/);
+    const item = line.match(/^[-*•]\s+(.+)$/);
 
     if (heading && /^fuentes:?$/i.test(heading[2])) {
       flush();
@@ -98,5 +98,29 @@ export function parseContent(content: string) {
     }
   }
   flush();
-  return { blocks, sources };
+
+  // Artículos escritos sin marcas (texto corrido): una línea corta y sola, sin
+  // punto final, se muestra como subtítulo.
+  if (!blocks.some((b) => b.type === 'h2' || b.type === 'h3')) {
+    blocks.forEach((block, i) => {
+      if (i === 0 || i === blocks.length - 1 || block.type !== 'p') return;
+      if (block.text.length > 70 || /[.:;,!"]$/.test(block.text)) return;
+      if (/^fuentes$/i.test(block.text)) return;
+      const afterHeading = blocks[i - 1].type === 'h2';
+      blocks[i] = { type: afterHeading ? 'h3' : 'h2', text: block.text, id: headingId(block.text, used) };
+    });
+  }
+
+  const start = blocks.findIndex((b) => b.type === 'p' && /^fuentes:?$/i.test(b.text));
+  if (start >= 0) {
+    for (const block of blocks.splice(start).slice(1)) {
+      if (block.type === 'ul') sources.push(...block.items);
+      else if (block.type === 'p') sources.push(block.text);
+    }
+  }
+
+  return {
+    blocks,
+    sources: sources.map((s) => s.replace(/^(.+?):\s+(https?:\/\/\S+)$/, '[$1]($2)')),
+  };
 }

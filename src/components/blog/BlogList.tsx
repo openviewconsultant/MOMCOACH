@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import { postImages } from '@/lib/blog-images';
 import Reveal from '@/components/ui/Reveal';
 import { BLOG_CATEGORIES, formatDate } from '@/lib/blog';
 import type { BlogPost } from '@/lib/types';
@@ -28,6 +30,14 @@ export function PostGrid({ posts }: { posts: BlogPost[] }) {
           <Link href={`/blog/${post.slug}`} className="blog-card" style={{ display: 'flex', height: '100%' }}>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%' }}>
               <div>
+                <Image
+                  src={postImages(post).cover.src}
+                  alt={postImages(post).cover.alt}
+                  width={640}
+                  height={400}
+                  sizes="(max-width: 700px) 92vw, 400px"
+                  className="blog-card-image"
+                />
                 <div className="blog-card-top">
                   <span className="blog-card-category font-inter">{post.category}</span>
                   <span className="blog-card-date font-inter">{formatDate(post.published_at)}</span>

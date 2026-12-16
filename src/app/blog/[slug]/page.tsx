@@ -12,6 +12,7 @@ import { PostGrid } from '@/components/blog/BlogList';
 import { buildMetadata, SITE_URL } from '@/lib/seo';
 import { categoryByName, formatDate, lastModified, parseContent } from '@/lib/blog';
 import { JsonLd, absoluteUrl, breadcrumbJsonLd, organization, person, CERTIFICATIONS } from '@/lib/jsonld';
+import { postImages } from '@/lib/blog-images';
 import '../blog.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const supabase = await createClient();
   const { data: post } = await supabase
     .from('blog_posts')
-    .select('title, excerpt, cover_image_url')
+    .select('title, excerpt, cover_image_url, slug, category')
     .eq('slug', slug)
     .eq('is_published', true)
     .single();
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${post.title} | The Mom Coach`,
     description: post.excerpt,
     path: `/blog/${slug}`,
-    image: post.cover_image_url || undefined,
+    image: postImages(post).cover.src,
   });
 }
 
@@ -59,6 +60,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { blocks, sources } = parseContent(post.content);
   const headings = blocks.filter((b): b is Extract<typeof b, { type: 'h2' | 'h3' }> => b.type === 'h2' || b.type === 'h3');
   const modified = lastModified(post);
+  const { cover, inline } = postImages(post);
 
   const { data: related } = await supabase
     .from('blog_posts')
@@ -77,7 +79,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           '@type': 'BlogPosting',
           headline: post.title,
           description: post.excerpt,
-          image: absoluteUrl(post.cover_image_url || '/sobre-mi-foto.jpg'),
+          image: absoluteUrl(cover.src),
           datePublished: post.published_at,
           dateModified: modified,
           author: person,
@@ -100,6 +102,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </Link>
 
         <article className="blog-post-article">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            width={1440}
+            height={900}
+            sizes="(max-width: 900px) 92vw, 860px"
+            priority
+            className="blog-hero"
+          />
+
+          <header className="blog-head">
           <div className="blog-card-top" style={{ marginBottom: '20px' }}>
             <Link href={`/blog/categoria/${category.slug}`} className="blog-card-category font-inter">{post.category}</Link>
             <span className="blog-card-readtime font-inter">⏱️ {post.read_minutes} min de lectura</span>
@@ -121,17 +134,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
 
-          {post.cover_image_url && (
-            <Image
-              src={post.cover_image_url}
-              alt={`Portada del artículo: ${post.title}`}
-              width={1440}
-              height={960}
-              sizes="(max-width: 800px) 90vw, 720px"
-              priority
-              style={{ width: '100%', height: 'auto', borderRadius: '20px', marginBottom: '36px', display: 'block' }}
-            />
-          )}
+          </header>
 
           {headings.length > 1 && (
             <nav className="blog-toc font-inter" aria-label="Tabla de contenido">
@@ -147,7 +150,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
 
           <div className="blog-post-content">
-            <PostContent blocks={blocks} />
+            <PostContent blocks={blocks} photo={inline} />
 
             {sources.length > 0 && (
               <>
