@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useSyncExternalStore } from 'react';
+import Link from 'next/link';
 import Button from '../ui/Button';
 import type { Product as SupabaseProduct } from '@/lib/types';
 import './sections.css';
@@ -52,6 +53,8 @@ const fallbackProducts = [
   },
 ];
 
+const noopSubscribe = () => () => {};
+
 export default function Shop({ products: featuredProducts }: ShopProps) {
   const products = featuredProducts && featuredProducts.length > 0
     ? featuredProducts.map((p) => ({
@@ -64,8 +67,7 @@ export default function Shop({ products: featuredProducts }: ShopProps) {
   // La copia que permite el desplazamiento en bucle se agrega solo en el
   // navegador y oculta a lectores de pantalla, para que el HTML que indexan los
   // buscadores tenga cada producto una sola vez.
-  const [looping, setLooping] = useState(false);
-  useEffect(() => setLooping(true), []);
+  const looping = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const loopProducts = looping ? [...products, ...products] : products;
 
   const trackRef = useRef<HTMLDivElement>(null);
@@ -127,7 +129,7 @@ export default function Shop({ products: featuredProducts }: ShopProps) {
             onTouchEnd={resume}
           >
             {loopProducts.map((product, idx) => (
-              <a
+              <Link
                 href="/tienda"
                 className="shop-card"
                 key={idx}
@@ -145,7 +147,7 @@ export default function Shop({ products: featuredProducts }: ShopProps) {
                 </div>
                 <h3 className="shop-card-title font-inter">{product.title}</h3>
                 <p className="shop-card-price font-inter">{product.price}</p>
-              </a>
+              </Link>
             ))}
           </div>
 

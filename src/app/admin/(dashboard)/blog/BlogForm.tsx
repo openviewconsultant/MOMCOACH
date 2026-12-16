@@ -72,7 +72,7 @@ export default function BlogForm({ post }: { post?: BlogPost }) {
       </label>
 
       <label>
-        Contenido (línea en blanco entre párrafos · "## " y "### " para subtítulos · "- " para listas · [texto](https://…) para enlaces · ![descripción de la imagen](url) · termina con "## Fuentes" y un enlace por línea)
+        {'Contenido (línea en blanco entre párrafos · "## " y "### " para subtítulos · "- " para listas · [texto](https://…) para enlaces · ![descripción de la imagen](url) · termina con "## Fuentes" y un enlace por línea)'}
         <textarea name="content" rows={14} defaultValue={post?.content ?? ''} required />
       </label>
 

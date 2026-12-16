@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = data as BlogPost;
   const category = categoryByName(post.category);
   const { blocks, sources } = parseContent(post.content);
-  const headings = blocks.filter((b) => b.type === 'h2' || b.type === 'h3');
+  const headings = blocks.filter((b): b is Extract<typeof b, { type: 'h2' | 'h3' }> => b.type === 'h2' || b.type === 'h3');
   const modified = lastModified(post);
 
   const { data: related } = await supabase

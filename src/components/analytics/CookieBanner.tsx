@@ -9,9 +9,9 @@ export function CookieBanner() {
 
   useEffect(() => {
     const consent = localStorage.getItem('tmc_consent');
-    if (!consent) {
-      setShowBanner(true);
-    }
+    if (consent) return;
+    const timer = setTimeout(() => setShowBanner(true), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const getOrCreateVisitorId = () => {

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archivos estáticos y librerías minificadas: analizarlos agota la memoria.
+    "public/**",
+    ".claude/**",
   ]),
 ]);
 
