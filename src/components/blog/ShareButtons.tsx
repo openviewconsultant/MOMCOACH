@@ -26,6 +26,22 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
     }
   }
 
+  // Instagram no permite compartir un enlace desde la web. En el celular se abre
+  // el menú del sistema (que incluye Instagram); en computador se copia el
+  // enlace y se abre Instagram para pegarlo.
+  function shareInstagram() {
+    track('article_share', { network: 'Instagram' });
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title, url }).catch(() => {});
+      return;
+    }
+    navigator.clipboard.writeText(url).then(
+      () => setMessage('Enlace copiado. Pégalo en tu historia o mensaje de Instagram.'),
+      () => setMessage('No se pudo copiar. Copia la dirección desde tu navegador.'),
+    );
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+  }
+
   // En el celular abre el menú del sistema (Instagram, Telegram, etc.).
   async function moreOptions() {
     if (!navigator.share) return copyLink();
@@ -52,6 +68,7 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
             {link.name}
           </a>
         ))}
+        <button type="button" onClick={shareInstagram}>Instagram</button>
         <button type="button" onClick={copyLink}>Copiar enlace</button>
         <button type="button" onClick={moreOptions}>Más opciones</button>
       </div>
