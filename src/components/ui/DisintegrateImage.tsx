@@ -41,6 +41,7 @@ export default function DisintegrateImage({
   useEffect(() => {
     if (active) return;
     if (window.scrollY > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActive(true);
       return;
     }

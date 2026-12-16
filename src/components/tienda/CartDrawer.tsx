@@ -30,6 +30,7 @@ export default function CartDrawer() {
   // (el descuento depende de los productos elegibles del carrito).
   useEffect(() => {
     if (!applied) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setApplied(null);
     setGiftError('El carrito cambió. Vuelve a aplicar tu gift card.');
   }, [items]); // eslint-disable-line react-hooks/exhaustive-deps

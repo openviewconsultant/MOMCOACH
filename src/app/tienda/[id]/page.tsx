@@ -1,3 +1,6 @@
+import { finalPrice } from '@/lib/pricing';
+import { JsonLd, productJsonLd } from '@/lib/jsonld';
+import { buildMetadata } from '@/lib/seo';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
@@ -9,6 +12,26 @@ import type { Product } from '@/lib/types';
 import '../tienda.css';
 import './producto.css';
 import DiscountBadge, { PriceLabel } from '@/components/ui/DiscountBadge';
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('products')
+    .select('title, description, cover_image_url')
+    .eq('id', id)
+    .eq('is_published', true)
+    .single();
+
+  if (!data) return { title: 'Producto no encontrado | The Mom Coach', robots: { index: false } };
+
+  return buildMetadata({
+    title: `${data.title} | The Mom Coach`,
+    description: (data.description || data.title).replace(/\s+/g, ' ').slice(0, 155),
+    path: `/tienda/${id}`,
+    image: data.cover_image_url || undefined,
+  });
+}
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -35,6 +58,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="producto-main">
+      {p.product_type !== 'gift_card' && (
+        <JsonLd data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })} />
+      )}
       <div className="producto-topbar">
         <div className="producto-topbar-inner">
           <BackLink fallbackHref="/tienda" className="producto-back font-inter">

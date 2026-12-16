@@ -16,6 +16,7 @@ export default function Logo({ className = '', variant = 'primary' }: LogoProps)
         width={69}
         height={60}
         alt="The Mom Coach Logo" 
+        fetchPriority="high"
         style={{ height: '60px', width: 'auto', objectFit: 'contain' }} 
       />
     </Link>

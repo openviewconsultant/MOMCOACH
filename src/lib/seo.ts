@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 
 // Canonical site URL used to resolve metadataBase, absolute OG/canonical URLs,
-// and the sitemap/robots entries. Falls back to the current Vercel deployment
-// alias when NEXT_PUBLIC_SITE_URL isn't set (same pattern as lib/mercadopago.ts).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://momcoach-rho.vercel.app').replace(/\/+$/, '');
+// the sitemap/robots/RSS entries and email links. The canonical domain has no
+// "www", so it is stripped even if the environment variable still carries it.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://themomcoaching.com')
+  .replace(/\/+$/, '')
+  .replace('://www.', '://');
 
 export const SITE_NAME = 'The Mom Coach';
 

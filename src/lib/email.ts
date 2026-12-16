@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import fs from 'fs';
 import path from 'path';
+import { SITE_URL } from '@/lib/seo';
 
 interface PurchasedItem {
   title: string;
@@ -67,8 +68,8 @@ function getLogoAttachment(): nodemailer.SendMailOptions['attachments'] {
 // inverts our light card design into unreadable dark-on-dark text and can
 // hide images. This keeps the email looking the same regardless of the
 // recipient's device theme.
-function emailShell(params: { headerEmoji: string; headerTitle: string; bodyHtml: string }): string {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://themomcoaching.com').replace(/\/$/, '');
+function emailShell(params: { headerEmoji: string; headerTitle: string; bodyHtml: string; footerNote?: string }): string {
+  const siteUrl = SITE_URL;
   return `<!doctype html>
 <html lang="es" xmlns="http://www.w3.org/1999/xhtml">
   <head>
@@ -149,7 +150,7 @@ function emailShell(params: { headerEmoji: string; headerTitle: string; bodyHtml
             </tr>
             <tr>
               <td align="center" style="padding:18px 12px 0; font-family:Arial, sans-serif; font-size:11px; line-height:1.5; color:#9A8C7E;">
-                Recibiste este correo porque hiciste una compra o reserva en The Mom Coach.
+                ${params.footerNote || 'Recibiste este correo porque hiciste una compra o reserva en The Mom Coach.'}
               </td>
             </tr>
           </table>
@@ -316,7 +317,7 @@ export function giftCardEmailHtml(params: Omit<GiftCardEmailParams, 'to'>): stri
     ? `Hola <strong>${escapeHtml(params.recipientName)}</strong>,`
     : 'Hola,';
   const program = escapeHtml(params.programLabel);
-  const storeUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://themomcoaching.com').replace(/\/$/, '');
+  const storeUrl = SITE_URL;
 
   const step = (n: string, text: string) => `
     <tr>
@@ -618,6 +619,35 @@ export async function sendAdminOrderStatusEmail(params: OrderStatusEmailParams &
     to: recipients,
     subject: `${emoji} ${label} — ${params.buyerName || params.buyerEmail}`,
     html: orderStatusEmailHtml(params),
+    attachments: getLogoAttachment(),
+  });
+}
+
+export async function sendLeadMagnetEmail(params: {
+  to: string;
+  name: string;
+  downloadUrl: string;
+}): Promise<void> {
+  const { transporter, from } = getTransporter();
+  const bodyHtml = `
+    <p class="force-text-dark" style="margin:0 0 22px 0; font-size:15px; line-height:1.6; color:#2d2a26;">
+      Hola <strong>${escapeHtml(params.name)}</strong>, aquí tienes tu mini guía gratis de sueño.
+    </p>
+    <p style="margin:0 0 22px 0; text-align:center;">
+      <a href="${params.downloadUrl}" style="display:inline-block; background:#A9544F; color:#ffffff; text-decoration:none; font-family:Arial, sans-serif; font-size:15px; font-weight:bold; padding:13px 36px; border-radius:999px;">Descargar la guía &rarr;</a>
+    </p>
+    <p class="force-text-blue" style="margin:0; font-size:13px; line-height:1.55; color:#4C577C;">El enlace vence a las 48&nbsp;horas.</p>
+  `;
+  await transporter.sendMail({
+    from,
+    to: params.to,
+    subject: 'Tu mini guía gratis de sueño — The Mom Coach',
+    html: emailShell({
+      headerEmoji: '🌙',
+      headerTitle: 'Tu mini guía de sueño',
+      bodyHtml,
+      footerNote: 'Recibiste este correo porque pediste la mini guía en The Mom Coach.',
+    }),
     attachments: getLogoAttachment(),
   });
 }

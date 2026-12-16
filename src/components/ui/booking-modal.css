@@ -333,7 +333,7 @@
 }
 
 .booking-calendar-day.is-today.is-disabled {
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
   opacity: 0.7;
 }
 

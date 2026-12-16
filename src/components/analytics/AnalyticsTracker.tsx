@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { track } from '@vercel/analytics';
 
 // ─── Core tracking function ──────────────────────────────────────────────────
 
@@ -104,6 +105,10 @@ export function AnalyticsTracker() {
       if (!label) return;
 
       const href = getHref(target);
+
+      // Eventos de Vercel Web Analytics.
+      if (href?.startsWith('https://wa.me/')) track('whatsapp_click');
+      if (target.closest('[data-event="discovery_call_click"]')) track('discovery_call_click');
 
       trackEvent('click', {
         page_url: window.location.pathname,

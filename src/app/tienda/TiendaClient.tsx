@@ -58,7 +58,7 @@ function SupabaseProductCard({
         )}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }} onClick={(e) => e.stopPropagation()}>
-        <h3 className="tienda-card-title font-inter">{product.title}</h3>
+        <h2 className="tienda-card-title font-inter">{product.title}</h2>
         <p className="tienda-card-price font-inter">
           {isGiftCard ? 'Monto a elección' : isFree ? 'Gratis' : <PriceLabel product={product} />}
         </p>

@@ -6,6 +6,7 @@ import type { Product } from '@/lib/types';
 import ServiceBookingButton from '@/components/ui/ServiceBookingButton';
 import Reveal from '@/components/ui/Reveal';
 import CategoryDigitalShop from '@/components/tienda/CategoryDigitalShop';
+import { JsonLd, productJsonLd } from '@/lib/jsonld';
 import { buildMetadata } from '@/lib/seo';
 import '@/app/tienda/tienda.css';
 import './sueno.css';
@@ -140,6 +141,18 @@ export default async function SuenoPage() {
 
   return (
     <div style={{ paddingTop: '120px', paddingBottom: '80px', backgroundColor: 'transparent', minHeight: '100vh' }}>
+      {sleepServices.map((s) => (
+        <JsonLd
+          key={s.id}
+          data={productJsonLd({
+            name: s.title,
+            price: s.priceNumber,
+            description: s.desc,
+            image: s.image,
+            path: s.id.startsWith('fs-') ? '/sueno' : `/tienda/${s.id}`,
+          })}
+        />
+      ))}
       <div style={{ padding: '0 5%' }}>
         
         <Link href="/" className="font-inter" style={{ color: 'var(--color-blue-gray)', fontSize: '0.9rem', display: 'inline-block', marginBottom: '24px' }}>
@@ -148,7 +161,7 @@ export default async function SuenoPage() {
 
         {/* Header */}
         <Reveal as="div" style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 64px' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise)' }} className="font-inter">
+          <span style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-turquoise-strong)' }} className="font-inter">
             Programas de Sueño Infantil
           </span>
           <h1 className="font-fraunces" style={{ fontSize: 'clamp(1.9rem, 7vw, 3rem)', color: 'var(--color-blue-gray)', marginTop: '8px', marginBottom: '16px' }}>
@@ -195,7 +208,7 @@ export default async function SuenoPage() {
               }}
             >
               {service.popular && (
-                <span style={{ position: 'absolute', top: '-14px', right: '24px', background: 'var(--color-turquoise)', color: 'white', fontSize: '0.75rem', fontWeight: 600, padding: '4px 12px', borderRadius: '12px', textTransform: 'uppercase', zIndex: 2 }} className="font-inter">
+                <span style={{ position: 'absolute', top: '-14px', right: '24px', background: 'var(--color-turquoise-strong)', color: 'white', fontSize: '0.75rem', fontWeight: 600, padding: '4px 12px', borderRadius: '12px', textTransform: 'uppercase', zIndex: 2 }} className="font-inter">
                   Más popular
                 </span>
               )}
@@ -232,7 +245,7 @@ export default async function SuenoPage() {
                       </Link>
                     )}
                   </h3>
-                  <p className="font-fraunces" style={{ fontSize: 'clamp(1.55rem, 5vw, 2.2rem)', color: 'var(--color-turquoise)', marginBottom: '16px' }}>
+                  <p className="font-fraunces" style={{ fontSize: 'clamp(1.55rem, 5vw, 2.2rem)', color: 'var(--color-turquoise-strong)', marginBottom: '16px' }}>
                     {promoOf(service).oldPrice && <span className="dc-old-price" style={{ fontSize: '0.6em' }}>{promoOf(service).oldPrice}</span>}
                     {service.price}
                   </p>
@@ -241,7 +254,7 @@ export default async function SuenoPage() {
                       {service.desc}
                     </p>
                   ) : (
-                    <Link href={`/tienda/${service.id}`} className="font-inter" style={{ display: 'inline-block', marginBottom: '24px', fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-turquoise)' }}>
+                    <Link href={`/tienda/${service.id}`} className="font-inter" style={{ display: 'inline-block', marginBottom: '24px', fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-turquoise-strong)' }}>
                       Ver todos los detalles →
                     </Link>
                   )}
@@ -249,7 +262,7 @@ export default async function SuenoPage() {
                     <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 32px 0' }}>
                       {service.features.map((feat, fIdx) => (
                         <li key={fIdx} className="font-inter" style={{ fontSize: '0.88rem', color: 'var(--foreground)', opacity: 0.9, marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ color: 'var(--color-turquoise)', fontWeight: 'bold' }}>✓</span> {feat}
+                          <span style={{ color: 'var(--color-turquoise-strong)', fontWeight: 'bold' }}>✓</span> {feat}
                         </li>
                       ))}
                     </ul>

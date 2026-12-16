@@ -39,7 +39,7 @@ export default function TerminosYCondiciones() {
             display: "inline-block",
             padding: "10px 20px",
             borderRadius: "var(--radius-full)",
-            background: "var(--color-coral)",
+            background: "var(--color-coral-strong)",
             color: "white",
             fontSize: "0.9rem",
             fontWeight: 500,

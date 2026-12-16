@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Logo from '../ui/Logo';
-import Button from '../ui/Button';
+import ServiceBookingButton from '../ui/ServiceBookingButton';
 import { useCart } from '@/lib/cart-context';
 import './sections.css';
 
@@ -57,12 +57,6 @@ export default function Navbar() {
             {totalItems > 0 && <span className="nav-cart-badge font-inter">{totalItems}</span>}
           </button>
 
-          <Link href="/admin" className="nav-admin-btn" aria-label="Administración">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </Link>
         </div>
 
         {/* Hamburger button — only visible on mobile */}
@@ -79,7 +73,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile slide-in menu */}
-      <div className={`nav-mobile-menu ${menuOpen ? 'open' : ''}`} role="dialog" aria-modal="true" aria-label="Menú de navegación">
+      <div className={`nav-mobile-menu ${menuOpen ? 'open' : ''}`} role="dialog" aria-modal="true" aria-label="Menú de navegación" inert={!menuOpen}>
         {/* Top bar inside menu */}
         <div className="nav-mobile-header">
           <Logo variant="primary" />
@@ -121,11 +115,12 @@ export default function Navbar() {
             </svg>
             Carrito{totalItems > 0 ? ` (${totalItems})` : ''}
           </button>
-          <Button variant="primary" className="nav-btn-modern nav-btn-full">Llamada de descubrimiento</Button>
+          <ServiceBookingButton
+            title="Llamada de descubrimiento"
+            buttonText="Llamada de descubrimiento"
+            className="btn btn-primary btn-md nav-btn-modern nav-btn-full"
+          />
           <p className="nav-mobile-tagline font-inter">Transformando la maternidad con amor y evidencia</p>
-          <Link href="/admin" className="nav-mobile-admin-link font-inter" onClick={() => setMenuOpen(false)}>
-            Administración
-          </Link>
         </div>
       </div>
     </div>

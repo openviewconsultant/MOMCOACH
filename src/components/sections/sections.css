@@ -58,7 +58,7 @@
 
 .nav-link:hover {
   background-color: rgba(113, 176, 180, 0.1); /* Turquoise with low opacity */
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 .nav-btn-modern {
@@ -145,7 +145,7 @@
 
 .nav-admin-btn:hover {
   opacity: 1;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 .nav-mobile-admin-link {
@@ -225,7 +225,7 @@
   display: block;
   font-size: 5rem;
   line-height: 1;
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
   letter-spacing: -0.02em;
 }
 
@@ -247,7 +247,7 @@
 
 .hero-line-3 em {
   font-style: italic;
-  color: var(--color-turquoise);
+  color: var(--color-turquoise-strong);
 }
 
 .hero-tagline {
@@ -499,7 +499,7 @@
   height: 80px;
   background-color: var(--color-cream);
   border-radius: 12px;
-  color: var(--color-coral);
+  color: var(--color-coral-strong);
 }
 
 .event-date-num {
@@ -820,7 +820,7 @@
   }
 
   .nav-mobile-link:hover {
-    color: var(--color-turquoise);
+    color: var(--color-turquoise-strong);
     padding-left: 8px;
   }
 

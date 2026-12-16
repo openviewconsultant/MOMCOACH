@@ -94,7 +94,7 @@ export default function CategoryDigitalShop({ guides, freebies, guidesTitle, gui
                       </svg>
                     </span>
                   )}
-                  <h4 className="font-fraunces">{guide.title}</h4>
+                  <h3 className="font-fraunces">{guide.title}</h3>
                   <div className="shop-mini-footer" onClick={(e) => e.stopPropagation()}>
                     <span className="shop-mini-price font-inter"><PriceLabel product={guide} /></span>
                     {guide.payment_provider === 'hotmart' && guide.hotmart_url ? (
