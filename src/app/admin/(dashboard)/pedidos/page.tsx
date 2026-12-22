@@ -60,6 +60,10 @@ export default async function AdminPedidosPage() {
   }
 
   const phoneByOrder = new Map<string, string>();
+  // El WhatsApp dejado al comprar manda sobre el celular de la cita.
+  for (const o of orderList) {
+    if (o.buyer_phone) phoneByOrder.set(o.id, o.buyer_phone);
+  }
   const bookingByOrder = new Map<string, { startTime: string; status: string }>();
   const bookingNotifiedByOrder = new Set<string>();
   for (const b of (bookingsData ?? []) as BookingRow[]) {

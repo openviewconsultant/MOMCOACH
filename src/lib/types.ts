@@ -49,6 +49,7 @@ export interface BlogPost {
 export interface Order {
   id: string;
   buyer_email: string;
+  buyer_phone?: string | null;
   status: 'pending' | 'approved' | 'rejected';
   status_detail: string | null;
   mp_payment_id: string | null;

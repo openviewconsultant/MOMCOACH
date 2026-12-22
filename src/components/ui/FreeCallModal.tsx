@@ -144,7 +144,7 @@ export default function FreeCallModal({ title, subtitle, calendarId, productId, 
                   pattern="[0-9]*"
                   autoComplete="tel"
                   aria-label="Celular"
-                  placeholder="Celular"
+                  placeholder="WhatsApp (ej. +57 300 123 4567)"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/[^\d+\s]/g, ''))}
                   required

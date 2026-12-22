@@ -10,6 +10,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function GiftCardModal({ product, onClose }: { product: Product; onClose: () => void }) {
   const [amount, setAmount] = useState('');
   const [purchaserEmail, setPurchaserEmail] = useState('');
+  const [purchaserPhone, setPurchaserPhone] = useState('');
   const [recipientEmail, setRecipientEmail] = useState('');
   const [recipientName, setRecipientName] = useState('');
   const [message, setMessage] = useState('');
@@ -29,6 +30,10 @@ export default function GiftCardModal({ product, onClose }: { product: Product; 
       setError('Ingresa tu correo electrónico.');
       return;
     }
+    if (purchaserPhone.replace(/\D/g, '').length < 7) {
+      setError('Ingresa tu número de WhatsApp para poder contactarte.');
+      return;
+    }
     if (!EMAIL_REGEX.test(recipientEmail)) {
       setError('Ingresa el correo de quien recibe el regalo.');
       return;
@@ -42,6 +47,7 @@ export default function GiftCardModal({ product, onClose }: { product: Product; 
           productId: product.id,
           amount: amountNum,
           purchaserEmail: purchaserEmail.trim(),
+          purchaserPhone: purchaserPhone.trim(),
           recipientEmail: recipientEmail.trim(),
           recipientName: recipientName.trim(),
           message: message.trim(),
@@ -108,6 +114,20 @@ export default function GiftCardModal({ product, onClose }: { product: Product; 
               value={purchaserEmail}
               onChange={(e) => setPurchaserEmail(e.target.value)}
               placeholder="tucorreo@ejemplo.com"
+              required
+            />
+          </label>
+
+          <label className="gift-card-field font-inter">
+            <span>Tu WhatsApp, por si necesitamos contactarte</span>
+            <input
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              className="download-modal-input"
+              value={purchaserPhone}
+              onChange={(e) => setPurchaserPhone(e.target.value)}
+              placeholder="+57 300 123 4567"
               required
             />
           </label>

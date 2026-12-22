@@ -3,6 +3,7 @@ import { Preference } from 'mercadopago';
 import { getMercadoPagoClient, getSiteUrl, resolveCheckoutUrl } from '@/lib/mercadopago';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { generateGiftCardCode, GIFT_CARD_PROGRAM_LABEL } from '@/lib/gift-cards';
+import { parsePhone, saveOrderPhone, PHONE_ERROR } from '@/lib/order-phone';
 import type { Product, GiftCardProgram } from '@/lib/types';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,6 +13,7 @@ export async function POST(request: Request) {
     productId?: string;
     amount?: unknown;
     purchaserEmail?: string;
+    purchaserPhone?: string;
     recipientEmail?: string;
     recipientName?: string;
     message?: string;
@@ -36,6 +38,8 @@ export async function POST(request: Request) {
   if (!EMAIL_REGEX.test(purchaserEmail)) {
     return NextResponse.json({ error: 'Ingresa tu correo electrónico' }, { status: 400 });
   }
+  const phone = parsePhone(payload.purchaserPhone);
+  if (!phone) return NextResponse.json({ error: PHONE_ERROR }, { status: 400 });
   if (!EMAIL_REGEX.test(recipientEmail)) {
     return NextResponse.json({ error: 'Ingresa el correo de quien recibe el regalo' }, { status: 400 });
   }
@@ -74,6 +78,8 @@ export async function POST(request: Request) {
     console.error('Error creando la orden de la gift card', orderError);
     return NextResponse.json({ error: 'No se pudo crear la orden' }, { status: 500 });
   }
+
+  await saveOrderPhone(supabase, order.id, phone);
 
   const { error: itemError } = await supabase.from('order_items').insert({
     order_id: order.id,
