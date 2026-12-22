@@ -7,6 +7,7 @@ import { evaluateGiftCard, applyGiftCardRedemption } from '@/lib/gift-card-redem
 import { fulfillDigitalOrder } from '@/lib/fulfillment';
 import { fulfillOrderBookings } from '@/lib/booking-fulfillment';
 import { isSlotStillAvailable, DEFAULT_CALENDAR_ID } from '@/lib/booking-config';
+import { parsePhone, saveOrderPhone, PHONE_ERROR } from '@/lib/order-phone';
 import type { Product } from '@/lib/types';
 
 interface RequestedBooking {
@@ -32,7 +33,7 @@ interface ParsedBooking {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
-  let payload: { items?: RequestedItem[]; email?: string; giftCardCode?: string };
+  let payload: { items?: RequestedItem[]; email?: string; phone?: string; giftCardCode?: string };
   try {
     payload = await request.json();
   } catch {
@@ -42,6 +43,10 @@ export async function POST(request: Request) {
   const email = typeof payload.email === 'string' ? payload.email.trim() : '';
   if (!EMAIL_REGEX.test(email)) {
     return NextResponse.json({ error: 'Ingresa un correo electrónico válido' }, { status: 400 });
+  }
+  const phone = parsePhone(payload.phone);
+  if (!phone) {
+    return NextResponse.json({ error: PHONE_ERROR }, { status: 400 });
   }
   const giftCardCode = typeof payload.giftCardCode === 'string' ? payload.giftCardCode.trim() : '';
 
@@ -174,6 +179,8 @@ export async function POST(request: Request) {
     console.error('Error creando la orden en Supabase', orderError);
     return NextResponse.json({ error: 'No se pudo crear la orden' }, { status: 500 });
   }
+
+  await saveOrderPhone(supabase, order.id, phone);
 
   const { error: itemsError } = await supabase
     .from('order_items')

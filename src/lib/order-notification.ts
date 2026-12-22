@@ -8,7 +8,7 @@ import type { Booking, Order, OrderItem } from '@/lib/types';
 type AdminClient = ReturnType<typeof createAdminClient>;
 
 interface OrderSummary {
-  order: Pick<Order, 'id' | 'buyer_email' | 'total'>;
+  order: Pick<Order, 'id' | 'buyer_email' | 'total' | 'buyer_phone'>;
   productTitles: string[];
   productIds: string[];
   appointments: OrderPaidAppointment[];
@@ -20,11 +20,11 @@ interface OrderSummary {
 async function gatherOrderSummary(supabase: AdminClient, orderId: string): Promise<OrderSummary | null> {
   const { data: orderData } = await supabase
     .from('orders')
-    .select('id, buyer_email, total')
+    .select('*')
     .eq('id', orderId)
     .single();
   if (!orderData) return null;
-  const order = orderData as Pick<Order, 'id' | 'buyer_email' | 'total'>;
+  const order = orderData as Pick<Order, 'id' | 'buyer_email' | 'total' | 'buyer_phone'>;
 
   const { data: itemsData } = await supabase
     .from('order_items')
@@ -62,7 +62,7 @@ async function gatherOrderSummary(supabase: AdminClient, orderId: string): Promi
     productIds: items.map((it) => it.product_id).filter((id): id is string => Boolean(id)),
     appointments,
     buyerName: bookings[0]?.buyer_name || null,
-    buyerPhone: bookings.find((b) => b.buyer_phone)?.buyer_phone || null,
+    buyerPhone: order.buyer_phone || bookings.find((b) => b.buyer_phone)?.buyer_phone || null,
   };
 }
 

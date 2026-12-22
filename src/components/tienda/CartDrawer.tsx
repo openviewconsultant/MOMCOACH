@@ -17,6 +17,7 @@ interface AppliedGiftCard {
 export default function CartDrawer() {
   const { items, removeItem, updateQuantity, totalPrice, isCartOpen, closeCart, checkoutEmail } = useCart();
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,6 +40,9 @@ export default function CartDrawer() {
 
   // Si al agendar una asesoría ya se ingresó el correo, se usa aquí por defecto.
   const effectiveEmail = email || checkoutEmail;
+
+  // El celular escrito al agendar una asesoría se propone como WhatsApp.
+  const effectivePhone = phone || items.find((item) => item.booking)?.booking?.buyerPhone || '';
 
   async function handleApplyGiftCard() {
     setGiftError(null);
@@ -85,6 +89,10 @@ export default function CartDrawer() {
       setError('Ingresa un correo electrónico válido.');
       return;
     }
+    if (effectivePhone.replace(/\D/g, '').length < 7) {
+      setError('Ingresa tu número de WhatsApp para poder contactarte.');
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch('/api/mercadopago/crear-preferencia', {
@@ -92,6 +100,7 @@ export default function CartDrawer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: effectiveEmail,
+          phone: effectivePhone,
           items: items.map((item) => ({
             id: item.id,
             quantity: item.quantity,
@@ -251,6 +260,19 @@ export default function CartDrawer() {
                 value={effectiveEmail}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tucorreo@ejemplo.com"
+                required
+              />
+            </label>
+
+            <label className="cart-drawer-email font-inter">
+              WhatsApp, por si necesitamos contactarte por tu compra
+              <input
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                value={effectivePhone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+57 300 123 4567"
                 required
               />
             </label>
