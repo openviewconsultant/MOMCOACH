@@ -149,6 +149,7 @@ export default async function AlimentacionPage() {
             description: s.desc,
             image: s.image,
             path: s.id.startsWith('f-') ? '/alimentacion' : `/tienda/${s.id}`,
+            type: 'service',
           })}
         />
       ))}

@@ -59,7 +59,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="producto-main">
       {p.product_type !== 'gift_card' && (
-        <JsonLd data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })} />
+        <JsonLd data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}`, type: p.product_type })} />
       )}
       <div className="producto-topbar">
         <div className="producto-topbar-inner">

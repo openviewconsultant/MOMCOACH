@@ -26,7 +26,7 @@ export default async function TiendaPage() {
       {list.filter((p) => p.product_type !== 'gift_card').map((p) => (
         <JsonLd
           key={p.id}
-          data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}` })}
+          data={productJsonLd({ name: p.title, price: finalPrice(p), description: p.description, image: p.cover_image_url, path: `/tienda/${p.id}`, type: p.product_type })}
         />
       ))}
       <TiendaClient products={list} />
