@@ -35,7 +35,8 @@ const BY_SLUG: Record<string, [string, string?]> = {
   'regresion-de-sueno-4-meses': ['despierta'],
   'importancia-del-sueno-en-bebes': ['cuna'],
   'dejar-llorar-al-bebe-mitos-entrenamiento-sueno': ['toalla'],
-  'como-sostener-la-calma-en-la-crianza': ['familia', 'gafas'],
+  'como-sostener-la-calma-en-la-crianza': ['familia'],
+  'tus-hijos-no-necesitan-mas-juguetes': ['gafas'],
   'mi-hijo-no-quiere-comer-verduras-picky-eaters': ['sandia', 'fruta'],
 };
 
