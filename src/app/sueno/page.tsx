@@ -150,6 +150,7 @@ export default async function SuenoPage() {
             description: s.desc,
             image: s.image,
             path: s.id.startsWith('fs-') ? '/sueno' : `/tienda/${s.id}`,
+            type: 'service',
           })}
         />
       ))}

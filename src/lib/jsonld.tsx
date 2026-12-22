@@ -47,6 +47,11 @@ export const organization = {
   image: absoluteUrl(DEFAULT_OG_IMAGE),
   founder: { '@id': PERSON_ID },
   sameAs: SAME_AS,
+  // Google acepta a nivel de organización un enlace a la política publicada.
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    merchantReturnLink: absoluteUrl('/terminos-y-condiciones'),
+  },
 };
 
 interface ProductInput {
@@ -55,22 +60,52 @@ interface ProductInput {
   description?: string | null;
   image?: string | null;
   path: string;
+  type?: 'digital' | 'service' | 'gift_card';
 }
 
-export function productJsonLd({ name, price, description, image, path }: ProductInput) {
-  return {
+const days = (minValue: number, maxValue: number) => ({ '@type': 'QuantitativeValue', minValue, maxValue, unitCode: 'DAY' });
+
+// Las guías y tarjetas de regalo se entregan por correo al aprobarse el pago: sin costo de envío.
+const EMAIL_DELIVERY = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CO' },
+  deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(0, 1), transitTime: days(0, 0) },
+};
+
+// Los términos publicados dicen que las tarjetas de regalo no se reembolsan.
+const NO_RETURNS = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'CO',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+};
+
+export function productJsonLd({ name, price, description, image, path, type = 'digital' }: ProductInput) {
+  const base = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
     name,
     description: description || name,
     image: image ? absoluteUrl(image) : undefined,
+  };
+  const offer = {
+    '@type': 'Offer',
+    price,
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: absoluteUrl(path),
+  };
+  // Una asesoría no se envía ni se devuelve como un artículo: es un servicio.
+  if (type === 'service') {
+    return { ...base, '@type': 'Service', provider: { '@id': ORGANIZATION_ID }, offers: offer };
+  }
+  return {
+    ...base,
+    '@type': 'Product',
     brand: { '@type': 'Brand', name: SITE_NAME },
     offers: {
-      '@type': 'Offer',
-      price,
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: absoluteUrl(path),
+      ...offer,
+      shippingDetails: EMAIL_DELIVERY,
+      hasMerchantReturnPolicy: type === 'gift_card' ? NO_RETURNS : undefined,
     },
   };
 }
