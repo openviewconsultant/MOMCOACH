@@ -1,6 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import {
+  Area, AreaChart, Bar, BarChart, CartesianGrid, LabelList,
+  ResponsiveContainer, Tooltip, XAxis, YAxis,
+} from 'recharts';
 import { formatDateTimeCO, formatUSD } from '@/lib/format';
 
 export interface EventRow {
@@ -46,6 +50,89 @@ interface Person {
 const PERIODS = [7, 30, 90];
 const RANK: Record<Action, number> = { miró: 0, descargó: 1, 'no terminó de pagar': 2, compró: 3 };
 const PRODUCT_URL = /^\/tienda\/([0-9a-f-]{36})/i;
+const DAY = 86_400_000;
+// Un solo tono por gráfico (cada uno muestra una sola medida).
+const TEAL = '#3F8489';
+const INDIGO = '#4C577C';
+
+const dayKey = (date: string | number) =>
+  new Date(date).toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+const shortDay = (key: string) => `${Number(key.slice(8))}/${Number(key.slice(5, 7))}`;
+
+const productOf = (e: EventRow) => e.product_id ?? e.page_url?.match(PRODUCT_URL)?.[1];
+
+/** Totales y serie diaria de un período, para un producto o para todos. */
+function summarize(
+  events: EventRow[],
+  orders: OrderData[],
+  known: Set<string>,
+  from: number,
+  to: number,
+  only: string | null
+) {
+  const inRange = (date: string) => {
+    const t = new Date(date).getTime();
+    return t >= from && t < to;
+  };
+  const matches = (id: string | null | undefined): id is string =>
+    Boolean(id && known.has(id) && (!only || id === only));
+
+  const series = new Map<string, { day: string; views: number; income: number }>();
+  for (let t = from + DAY; t <= to; t += DAY) {
+    const key = dayKey(t);
+    series.set(key, { day: shortDay(key), views: 0, income: 0 });
+  }
+
+  const viewers = new Set<string>();
+  const checkout = new Set<string>();
+  const buyers = new Set<string>();
+  let views = 0, downloads = 0, sold = 0, income = 0, paidOrders = 0;
+
+  for (const e of events) {
+    if (!inRange(e.created_at) || !matches(productOf(e))) continue;
+    if (e.event_type === 'product_download') downloads += 1;
+    if (e.event_type !== 'page_view') continue;
+    views += 1;
+    viewers.add(e.visitor_id);
+    const point = series.get(dayKey(e.created_at));
+    if (point) point.views += 1;
+  }
+
+  for (const order of orders) {
+    if (!inRange(order.created_at)) continue;
+    const items = order.order_items.filter((i) => matches(i.product_id));
+    if (!items.length) continue;
+    const email = order.buyer_email.toLowerCase();
+    checkout.add(email);
+    if (order.status !== 'approved') continue;
+    buyers.add(email);
+    paidOrders += 1;
+    const amount = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    income += amount;
+    sold += items.reduce((sum, i) => sum + i.quantity, 0);
+    const point = series.get(dayKey(order.created_at));
+    if (point) point.income += amount;
+  }
+
+  return {
+    views, downloads, sold, income,
+    ticket: paidOrders ? income / paidOrders : 0,
+    viewers: viewers.size,
+    checkout: checkout.size,
+    buyers: buyers.size,
+    series: [...series.values()],
+  };
+}
+
+function Delta({ now, before }: { now: number; before: number }) {
+  if (!before) return <p className="analytics-delta">Sin datos anteriores para comparar</p>;
+  const change = Math.round(((now - before) / before) * 100);
+  return (
+    <p className={`analytics-delta${change > 0 ? ' up' : change < 0 ? ' down' : ''}`}>
+      {change > 0 ? '▲' : change < 0 ? '▼' : '='} {Math.abs(change)}% vs. período anterior
+    </p>
+  );
+}
 
 export default function AnalyticsDashboard({
   events,
@@ -139,13 +226,35 @@ export default function AnalyticsDashboard({
   const titles = new Map(products.map((p) => [p.id, p.title]));
   const selected = stats.find((p) => p.id === productId) ?? null;
   const shownPeople = selected ? people.filter((p) => p.actions.has(selected.id)) : people;
-  const shownStats = selected ? [selected] : stats;
 
+  const { current, previous } = useMemo(() => {
+    const end = new Date(now).getTime();
+    const known = new Set(products.map((p) => p.id));
+    return {
+      current: summarize(events, orders, known, end - days * DAY, end + 1, productId),
+      previous: summarize(events, orders, known, end - 2 * days * DAY, end - days * DAY, productId),
+    };
+  }, [events, orders, products, days, now, productId]);
+
+  const top = [...stats]
+    .sort((a, b) => b.viewers.size - a.viewers.size)
+    .slice(0, 8)
+    .map((p) => ({ id: p.id, name: p.title.length > 30 ? `${p.title.slice(0, 29)}…` : p.title, people: p.viewers.size }));
+
+  const funnel = [
+    { label: 'Miraron', value: current.viewers },
+    { label: 'Fueron a pagar', value: current.checkout },
+    { label: 'Compraron', value: current.buyers },
+  ];
+  const funnelMax = Math.max(1, ...funnel.map((f) => f.value));
+
+  const num = (v: number) => v.toLocaleString('es-CO');
   const kpis = [
-    { label: 'Veces que vieron productos', value: shownStats.reduce((s, p) => s + p.views, 0).toLocaleString('es-CO') },
-    { label: 'Descargas', value: shownStats.reduce((s, p) => s + p.downloads, 0).toLocaleString('es-CO') },
-    { label: 'Unidades vendidas', value: shownStats.reduce((s, p) => s + p.sold, 0).toLocaleString('es-CO') },
-    { label: 'Ventas', value: formatUSD(shownStats.reduce((s, p) => s + p.income, 0)) },
+    { label: 'Personas que miraron', key: 'viewers' as const, format: num },
+    { label: 'Descargas', key: 'downloads' as const, format: num },
+    { label: 'Unidades vendidas', key: 'sold' as const, format: num },
+    { label: 'Ventas', key: 'income' as const, format: formatUSD },
+    { label: 'Compra promedio', key: 'ticket' as const, format: formatUSD },
   ];
 
   return (
@@ -164,15 +273,96 @@ export default function AnalyticsDashboard({
         </div>
       </div>
 
-      <div className="analytics-kpis">
+      <div className="analytics-kpis analytics-kpis-products">
         {kpis.map((k) => (
           <div key={k.label} className="analytics-kpi-card">
             <div>
-              <p className="analytics-kpi-value font-fraunces">{k.value}</p>
               <p className="analytics-kpi-label font-inter">{k.label}</p>
+              <p className="analytics-kpi-value font-fraunces">{k.format(current[k.key])}</p>
+              <Delta now={current[k.key]} before={previous[k.key]} />
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="analytics-charts-grid">
+        <div className="analytics-chart-card analytics-chart-wide">
+          <h3 className="analytics-chart-title font-fraunces">
+            Visitas a {selected ? selected.title : 'productos'} por día
+          </h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <AreaChart data={current.series}>
+              <CartesianGrid stroke="#eee" vertical={false} />
+              <XAxis dataKey="day" tick={{ fontSize: 11 }} minTickGap={24} />
+              <YAxis tick={{ fontSize: 11 }} allowDecimals={false} width={32} />
+              <Tooltip />
+              <Area type="linear" dataKey="views" name="Visitas" stroke={TEAL} strokeWidth={2} fill={TEAL} fillOpacity={0.12} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="analytics-chart-card analytics-chart-wide">
+          <h3 className="analytics-chart-title font-fraunces">Ventas por día (USD)</h3>
+          {current.income > 0 ? (
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={current.series}>
+                <CartesianGrid stroke="#eee" vertical={false} />
+                <XAxis dataKey="day" tick={{ fontSize: 11 }} minTickGap={24} />
+                <YAxis tick={{ fontSize: 11 }} width={48} />
+                <Tooltip formatter={(v) => formatUSD(Number(v))} />
+                <Bar dataKey="income" name="Ventas" fill={INDIGO} radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <p className="analytics-no-data">Sin ventas en este período</p>
+          )}
+        </div>
+
+        <div className="analytics-chart-card">
+          <h3 className="analytics-chart-title font-fraunces">Productos más mirados</h3>
+          {top.length > 0 ? (
+            <ResponsiveContainer width="100%" height={top.length * 36 + 20}>
+              <BarChart data={top} layout="vertical" margin={{ right: 32 }}>
+                <XAxis type="number" hide />
+                <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip />
+                <Bar
+                  dataKey="people"
+                  name="Personas"
+                  fill={TEAL}
+                  barSize={18}
+                  radius={[0, 4, 4, 0]}
+                  cursor="pointer"
+                  onClick={(_, index) => setProductId(top[index].id === productId ? null : top[index].id)}
+                >
+                  <LabelList dataKey="people" position="right" style={{ fontSize: 11, fill: '#444' }} />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <p className="analytics-no-data">Sin datos en este período</p>
+          )}
+        </div>
+
+        <div className="analytics-chart-card">
+          <h3 className="analytics-chart-title font-fraunces">Del interés a la compra</h3>
+          {funnel.map((step) => (
+            <div key={step.label} className="analytics-funnel-row font-inter">
+              <div className="analytics-funnel-head">
+                <span>{step.label}</span>
+                <strong>{num(step.value)}</strong>
+              </div>
+              <div className="analytics-funnel-track">
+                <div className="analytics-funnel-bar" style={{ width: `${(step.value / funnelMax) * 100}%` }} />
+              </div>
+            </div>
+          ))}
+          <p className="analytics-delta">
+            {current.viewers
+              ? `Compran ${((current.buyers / current.viewers) * 100).toFixed(1)}% de quienes miran (aproximado)`
+              : 'Sin visitas en este período'}
+          </p>
+        </div>
       </div>
 
       <div className="analytics-table-card">

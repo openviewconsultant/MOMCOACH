@@ -393,15 +393,3 @@ a:hover {
 }
 
 
-
-.analytics-product-btn {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-weight: 600;
-  color: #4C577C;
-  text-align: left;
-  text-decoration: underline;
-  cursor: pointer;
-}
