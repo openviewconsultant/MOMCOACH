@@ -2523,3 +2523,25 @@
     min-height: 40px;
   }
 }
+
+.analytics-product-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #4C577C;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.analytics-kpis-products { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.analytics-kpis-products .analytics-kpi-value { color: #4C577C; }
+.analytics-delta { font-size: 0.75rem; color: #6b6b6b; margin: 4px 0 0; }
+.analytics-delta.up { color: #2f7d4f; }
+.analytics-delta.down { color: #b04a42; }
+.analytics-funnel-row { margin-bottom: 14px; }
+.analytics-funnel-head { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+.analytics-funnel-track { background: #f0f0ee; border-radius: 4px; height: 18px; }
+.analytics-funnel-bar { background: #3F8489; border-radius: 4px; height: 100%; }
